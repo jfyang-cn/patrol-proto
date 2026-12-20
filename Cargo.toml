@@ -1,13 +1,11 @@
 [package]
 name = "patrol-proto"
 version = "0.1.0"
-edition = "2021"
-description = "Shared protocol contracts, messages, and port traits for patrol-rs, bridges, and xrobot"
+edition = "2024"
+description = "Protocol contracts for patrol orchestration"
 license = "MIT OR Apache-2.0"
 
 [dependencies]
 async-trait = "0.1"
+common = { git = "https://github.com/jfyang-cn/traver-common.git" }
 serde = { version = "1.0", features = ["derive"] }
-thiserror = "1.0"
-# 本地联调时可指向本地 common / traver-common；稳定后切换为 git tag/rev
-# common = { path = "../traver-common" }

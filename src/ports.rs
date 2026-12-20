@@ -1,21 +1,8 @@
 use async_trait::async_trait;
+use common::{Path, Pose};
 
 use crate::commands::ModeKind;
 use crate::messages::{GoalFeedback, GoalResult, PublishError};
-
-/// 占位路径类型：本地联调时替换为 `common::Path`（`traver-common`）。
-#[derive(Debug, Clone)]
-pub struct Path {
-    /// 参考坐标系（如 `"map"`）
-    pub frame_id: String,
-}
-
-/// 占位位姿类型：本地联调时替换为 `common::Pose`（`traver-common`）。
-#[derive(Debug, Clone)]
-pub struct Pose {
-    /// 参考坐标系（如 `"map"`）
-    pub frame_id: String,
-}
 
 /// 上层应用（如 `xrobot`）调用 `patrol-rs` 的控制入口。
 pub trait NavigationHandler: Send + Sync {
