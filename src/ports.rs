@@ -1,5 +1,5 @@
 use async_trait::async_trait;
-use common::{Path, Pose};
+pub use common::{Path, Pose};
 
 use crate::commands::ModeKind;
 use crate::messages::{GoalFeedback, GoalResult, PublishError};
