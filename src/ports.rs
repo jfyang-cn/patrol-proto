@@ -60,7 +60,7 @@ pub trait ControllerPublisher: Send + Sync {
     ) -> Result<(), PublishError>;
 
     /// 向下游节点发送 10Hz 心跳，否则控制器会拒绝执行导航。
-    async fn tick(&self) -> Result<(), PublishError>;
+    async fn pub_tick(&self) -> Result<(), PublishError>;
 
     /// 向下游节点发布取消当前下游执行。
     async fn pub_cancel(&self, goal: &str, timestamp: &str) -> Result<(), PublishError>;
