@@ -44,4 +44,7 @@ pub trait NavigationPublisher: Send + Sync {
 
     /// 发布单点/路线执行结果。
     async fn pub_goal_result(&self, result: &GoalResult) -> Result<(), PublishError>;
+
+    /// 保持10Hz心跳，否则控制器会拒绝执行导航
+    async fn tick(&self) -> Result<(), PublishError>;
 }

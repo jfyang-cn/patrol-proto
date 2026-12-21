@@ -8,5 +8,6 @@ license = "MIT OR Apache-2.0"
 [dependencies]
 async-trait = "0.1"
 common = { git = "https://github.com/jfyang-cn/traver-common.git" }
+# common = { path = "../traver-common" }
 serde = { version = "1.0", features = ["derive"] }
 thiserror = "2"
