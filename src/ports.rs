@@ -1,5 +1,5 @@
 use async_trait::async_trait;
-pub use common::{Path, Pose};
+pub use common::{Path, Pose, Twist};
 
 use crate::commands::ModeKind;
 use crate::messages::{GoalFeedback, GoalResult, PublishError};
@@ -64,4 +64,12 @@ pub trait ControllerPublisher: Send + Sync {
 
     /// 向下游节点发布取消当前下游执行。
     async fn pub_cancel(&self, goal: &str, timestamp: &str) -> Result<(), PublishError>;
+}
+
+// ==================== 控制器 -> 底盘（mppi-rs 等本地控制回路） ====================
+
+/// `mppi-rs` -> 底盘：发布速度指令（cmd_vel / Twist）。
+pub trait CmdVelPublisher: Send + Sync {
+    /// 发送速度指令（高频控制回路使用同步接口，避免 async_trait 装箱开销）。
+    fn pub_cmd_vel(&self, cmd: &Twist) -> Result<(), PublishError>;
 }
