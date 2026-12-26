@@ -106,4 +106,3 @@ pub trait CmdVelPublisher: Send + Sync {
     /// 发送速度指令（高频控制回路使用同步接口，避免 async_trait 装箱开销）。
     fn pub_cmd_vel(&self, cmd: &Twist) -> Result<(), PublishError>;
 }
-EOF
