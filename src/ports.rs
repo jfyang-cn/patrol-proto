@@ -51,6 +51,9 @@ pub trait ControllerPublisher: Send + Sync {
     /// 向下游节点发布裁剪后的前瞻路径（低频抢占 / 续路）。
     async fn pub_path(&self, path: &Path) -> Result<(), PublishError>;
 
+    /// 向下游控制器发布单点目标。
+    async fn pub_goal(&self, pose: &Pose) -> Result<(), PublishError>;
+
     /// 向下游节点发送切换下游导航模式（不暴露图层、偏移、限速等内部参数）。
     async fn pub_mode(
         &self,
@@ -72,6 +75,9 @@ pub trait ControllerPublisher: Send + Sync {
 pub trait ControllerCommandHandler: Send + Sync {
     /// 接收裁剪后的前瞻路径。
     fn on_path(&self, path: Path);
+
+    /// 接收上游下发的单点目标。
+    fn on_goal(&self, pose: Pose);
 
     /// 接收下游导航模式切换（`mppi-rs` v1 可先忽略）。
     fn on_mode(&self, goal: String, mode: ModeKind);
@@ -100,3 +106,4 @@ pub trait CmdVelPublisher: Send + Sync {
     /// 发送速度指令（高频控制回路使用同步接口，避免 async_trait 装箱开销）。
     fn pub_cmd_vel(&self, cmd: &Twist) -> Result<(), PublishError>;
 }
+EOF
