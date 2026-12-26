@@ -10,6 +10,6 @@ pub mod ports;
 pub use commands::{ModeKind, NavigationCommand, NavigationCommandKind};
 pub use messages::{GoalFeedback, GoalResult, PublishError};
 pub use ports::{
-    CmdVelPublisher, ControllerEventHandler, ControllerPublisher, GoalStatusReporter,
-    NavigationHandler, Path, Pose, Twist,
+    CmdVelPublisher, ControllerCommandHandler, ControllerEventHandler, ControllerEventPublisher,
+    ControllerPublisher, GoalStatusReporter, NavigationHandler, Path, Pose, Twist,
 };

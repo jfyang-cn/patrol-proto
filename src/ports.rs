@@ -66,6 +66,33 @@ pub trait ControllerPublisher: Send + Sync {
     async fn pub_cancel(&self, goal: &str, timestamp: &str) -> Result<(), PublishError>;
 }
 
+// ==================== 控制器侧镜像契约（mppi-rs / 桥接层） ====================
+
+/// 上游（`patrol-rs`）-> 控制器（`mppi-rs`）：接收控制指令与心跳。
+pub trait ControllerCommandHandler: Send + Sync {
+    /// 接收裁剪后的前瞻路径。
+    fn on_path(&self, path: Path);
+
+    /// 接收下游导航模式切换（`mppi-rs` v1 可先忽略）。
+    fn on_mode(&self, goal: String, mode: ModeKind);
+
+    /// 接收 10Hz 心跳。
+    fn on_tick(&self);
+
+    /// 接收取消指定目标执行请求。
+    fn on_cancel(&self, goal: String);
+}
+
+/// 控制器（`mppi-rs`）-> 上游（`patrol-rs`）：上报执行反馈与结果。
+#[async_trait]
+pub trait ControllerEventPublisher: Send + Sync {
+    /// 向上游发布过程反馈。
+    async fn pub_feedback(&self, feedback: &GoalFeedback) -> Result<(), PublishError>;
+
+    /// 向上游发布执行结果。
+    async fn pub_result(&self, result: &GoalResult) -> Result<(), PublishError>;
+}
+
 // ==================== 控制器 -> 底盘（mppi-rs 等本地控制回路） ====================
 
 /// `mppi-rs` -> 底盘：发布速度指令（cmd_vel / Twist）。
