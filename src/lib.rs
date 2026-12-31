@@ -6,6 +6,7 @@
 pub mod commands;
 pub mod messages;
 pub mod ports;
+pub mod terrain;
 
 pub use commands::{ModeKind, NavigationCommand, NavigationCommandKind};
 pub use messages::{GoalFeedback, GoalResult, PublishError};
@@ -13,3 +14,4 @@ pub use ports::{
     CmdVelPublisher, ControllerCommandHandler, ControllerEventHandler, ControllerEventPublisher,
     ControllerPublisher, GoalStatusReporter, NavigationHandler, Path, Pose, Twist,
 };
+pub use terrain::{CloudPublisher, CostMapPublisher, TerrainHandler};
